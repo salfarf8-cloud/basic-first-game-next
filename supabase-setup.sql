@@ -34,6 +34,9 @@ create policy "Site admin can manage media"
   using (public.is_site_admin())
   with check (public.is_site_admin());
 
+grant select on public.site_media to anon;
+grant select, insert, update, delete on public.site_media to authenticated;
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('site-photos', 'site-photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do update

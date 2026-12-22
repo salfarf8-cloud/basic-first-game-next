@@ -1,11 +1,12 @@
 # Setup editor foto dan YouTube
 
-Halaman admin memakai Supabase untuk menyimpan perubahan online. Jangan masukkan `service_role` key ke file website; gunakan hanya Project URL dan `anon`/publishable key.
+Editor memakai Supabase untuk menyimpan perubahan agar terlihat oleh semua pengunjung. Jangan pernah masukkan password database atau `service_role` key ke website.
 
-1. Buat project Supabase, lalu buat satu pengguna admin di **Authentication → Users** menggunakan email admin.
-2. Buka **SQL Editor**, salin isi `supabase-setup.sql`, ganti `YOUR_ADMIN_EMAIL` dengan email admin, lalu jalankan seluruh SQL.
-3. Di **Project Settings → API**, salin Project URL dan anon/publishable key ke `supabase-config.js`. Isi `adminEmail` dengan email yang sama.
-4. Unggah `index.html`, `admin.html`, `supabase-config.js`, dan file panduan ini ke root repo GitHub Pages. Jalankan SQL di Supabase, jangan tempel SQL sebagai halaman website.
-5. Buka `admin.html`, masuk dengan email dan kata sandi pengguna Supabase, lalu unggah foto atau isi link YouTube. Foto JPG, PNG, dan WebP maksimal 5 MB.
+1. Di halaman **New project**, beri nama `basic-first-game-next`, buat password database dan simpan sendiri, pilih region **Singapore** jika tersedia (kalau tidak, biarkan **Auto**). Biarkan **Enable Data API** aktif, opsi lain tetap default, lalu buat project.
+2. Setelah project siap, buka **Authentication → Users → Add user/Create new user**. Buat akun admin dengan email dan password yang kamu simpan sendiri.
+3. Buka **SQL Editor → New query**. Salin isi file [`supabase-setup.sql`](https://raw.githubusercontent.com/salfarf8-cloud/basic-first-game-next/main/supabase-setup.sql), ganti `YOUR_ADMIN_EMAIL` dengan email akun admin, lalu tekan **Run**.
+4. Buka **Project Settings → API** (atau **API Keys**). Ambil **Project URL** dan **anon/publishable key**—jangan ambil `service_role`/secret key.
+5. Isi `supabase-config.js`: `url` dengan Project URL, `anonKey` dengan anon/publishable key, dan `adminEmail` dengan email admin. Commit perubahan ke branch `main`.
+6. Buka `/admin.html`, masuk dengan akun admin, lalu unggah foto atau simpan link YouTube untuk tiap materi. Foto JPG, PNG, atau WebP maksimal 5 MB.
 
-Tabel mengizinkan semua orang membaca konten; kebijakan RLS hanya mengizinkan email admin yang ditentukan untuk menambah, mengganti, atau menghapus konten. `basic-first-game-next-v5.html` adalah salinan awal yang tidak berubah.
+Tabel mengizinkan pengunjung membaca konten; RLS membatasi perubahan ke email admin. `basic-first-game-next-v5.html` tetap tersedia sebagai salinan versi awal.

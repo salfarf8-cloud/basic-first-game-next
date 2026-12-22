@@ -1,4 +1,4 @@
--- Replace YOUR_ADMIN_EMAIL before running this script in Supabase SQL Editor.
+-- Replace YOUR_ADMIN_EMAIL with the admin account email before running this script.
 create table if not exists public.site_media (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('photo', 'youtube')),
@@ -12,6 +12,16 @@ create table if not exists public.site_media (
 
 alter table public.site_media enable row level security;
 
+create or replace function public.is_site_admin()
+returns boolean
+language sql
+stable
+as $$
+  select lower(coalesce(auth.jwt() ->> 'email', '')) = lower('YOUR_ADMIN_EMAIL')
+$$;
+revoke all on function public.is_site_admin() from public;
+grant execute on function public.is_site_admin() to authenticated;
+
 drop policy if exists "Anyone can view site media" on public.site_media;
 create policy "Anyone can view site media"
   on public.site_media for select
@@ -21,8 +31,8 @@ drop policy if exists "Site admin can manage media" on public.site_media;
 create policy "Site admin can manage media"
   on public.site_media for all
   to authenticated
-  using (lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL'))
-  with check (lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL'));
+  using (public.is_site_admin())
+  with check (public.is_site_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('site-photos', 'site-photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
@@ -42,7 +52,7 @@ create policy "Site admin can upload photos"
   to authenticated
   with check (
     bucket_id = 'site-photos'
-    and lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL')
+    and public.is_site_admin()
   );
 
 drop policy if exists "Site admin can update photos" on storage.objects;
@@ -51,11 +61,11 @@ create policy "Site admin can update photos"
   to authenticated
   using (
     bucket_id = 'site-photos'
-    and lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL')
+    and public.is_site_admin()
   )
   with check (
     bucket_id = 'site-photos'
-    and lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL')
+    and public.is_site_admin()
   );
 
 drop policy if exists "Site admin can delete photos" on storage.objects;
@@ -64,5 +74,5 @@ create policy "Site admin can delete photos"
   to authenticated
   using (
     bucket_id = 'site-photos'
-    and lower(auth.jwt() ->> 'email') = lower('YOUR_ADMIN_EMAIL')
+    and public.is_site_admin()
   );

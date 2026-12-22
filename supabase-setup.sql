@@ -1,4 +1,4 @@
--- Replace YOUR_ADMIN_EMAIL with the admin account email before running this script.
+-- Set the allowed admin email in the function below before running this script.
 create table if not exists public.site_media (
   id uuid primary key default gen_random_uuid(),
   kind text not null check (kind in ('photo', 'youtube')),

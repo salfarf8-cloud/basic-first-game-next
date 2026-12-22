@@ -58,7 +58,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const config=window.SUPABASE_CONFIG||{};
-const isConfigured=config.url&&!config.url.includes('YOUR_PROJECT')&&config.anonKey&&!config.anonKey.includes('YOUR_')&&config.adminEmail&&!config.adminEmail.includes('YOUR_');
+const isConfigured=config.url&&!config.url.includes('YOUR_PROJECT')&&config.anonKey&&!config.anonKey.includes('YOUR_');
 const $=id=>document.getElementById(id), materials=[
   'Pemanasan & Pendinginan','Chest Pass','Bounce Pass','Overhead Pass','Catching / Menangkap Bola',
   'Low Dribble','High Dribble','Crossover Sederhana','Teknik BEEF','Free Throw',
@@ -104,9 +104,8 @@ $('login').onsubmit=async event=>{
   event.preventDefault();setStatus('login-status','Memeriksa akun…');
   const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
   if(error){setStatus('login-status','Tidak bisa masuk. Periksa email dan kata sandi.');return}
-  if(data.user.email?.toLowerCase()!==config.adminEmail.toLowerCase()){
-    await client.auth.signOut();setStatus('login-status','Akun ini tidak terdaftar sebagai admin.');return;
-  }
+  const {data:isAdmin,error:adminError}=await client.rpc('is_site_admin');
+  if(adminError||isAdmin!==true){await client.auth.signOut();setStatus('login-status','Akun ini belum diberi akses admin.');return}
   $('login').hidden=true;$('editor').hidden=false;setStatus('login-status','');
   try{await loadPhotos();await loadVideo()}catch(err){console.error(err);setStatus('photo-status','Tidak bisa memuat data. Periksa setup Supabase.')}
 };

@@ -42,7 +42,7 @@ canvas,.box svg{width:100%;height:auto;display:block;background:var(--c);border-
 @media(max-width:600px){#beranda h1{font-size:36px}}
 .slot{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border:3px dashed var(--h);border-radius:12px;background:var(--c) center/cover;font-weight:700;margin-bottom:10px}iframe.slot{border:0}
 </style></head><body>
-<nav><div class="logo">BASIC FIRST, GAME NEXT 🏀</div><button class="btn alt" id="mb" aria-label="Buka menu">☰ Menu</button><div class="menu"><a href="#beranda">Beranda</a><a href="#pembuat">Tentang Pembuat</a><a href="#materi">Materi</a><a href="#latihan">Latihan</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a><a href="#sumber">Sumber</a></div><a class="btn" href="#materi">Mulai Belajar</a></nav>
+<nav><div class="logo">BASIC FIRST, GAME NEXT 🏀</div><button class="btn alt" id="mb" aria-label="Buka menu">☰ Menu</button><div class="menu"><a href="#beranda">Beranda</a><a href="#pembuat">Tentang Pembuat</a><a href="#galeri" hidden>Galeri</a><a href="#materi">Materi</a><a href="#latihan">Latihan</a><a href="#kuis">Kuis</a><a href="#refleksi">Refleksi</a><a href="#sumber">Sumber</a></div><a class="btn" href="#materi">Mulai Belajar</a></nav>
 
 <section id="beranda"><div class="w"><div>
 <h1>BASIC FIRST, GAME NEXT</h1><h3>Belajar Teknik Dasar Dulu, Baru Main Beneran</h3>
@@ -51,11 +51,13 @@ canvas,.box svg{width:100%;height:auto;display:block;background:var(--c);border-
 <small>Untuk Siswa SMP/SMA &amp; Mahasiswa Pemula PJKR | Gratis | Bisa Diakses Dimana Saja</small></div>
 <svg class="ball" viewBox="0 0 200 200" role="img" aria-label="Bola basket pink"><circle cx="100" cy="100" r="92" fill="#FF8FAB" stroke="#4A2C22" stroke-width="5"/><path d="M8 100H192M100 8V192M36 34Q95 100 36 166M164 34Q105 100 164 166" fill="none" stroke="#4A2C22" stroke-width="5"/></svg></div></section>
 
-<section id="pembuat"><div class="w split"><div class="foto">[MASUKKAN FOTO SALFA DISINI - FOTO PROFIL UTAMA]<img src="foto-salfa.jpg" alt="Foto Salfa" onerror="this.remove()"></div>
+<section id="pembuat"><div class="w split"><div class="foto"><span id="foto-placeholder">[FOTO PROFIL BISA DITAMBAHKAN LEWAT HALAMAN ADMIN]</span><img id="foto-profile" alt="Foto Salfa" hidden></div>
 <div class="card"><h2>Halo, Saya Salfa Radiyya Febriyanti 👋</h2>
 <p><b>NPM:</b> 24521044<br><b>Kelas:</b> 3D PJKR<br><b>Program Studi:</b> Pendidikan Jasmani, Kesehatan, dan Rekreasi (PJKR)<br><b>Mata Kuliah:</b> Pembelajaran Bola Basket<br><b>Dosen Pengampu:</b> DR. Yopi Meirijal, M.Pd<br><b>Kampus:</b> STKIP Pasundan Cimahi<br><b>Tahun Akademik:</b> 2026-2027</p>
 <p style="margin:14px 0">"Halo, saya Salfa dari 3D PJKR STKIP Pasundan Cimahi. Website ini saya buat sendiri sebagai Tugas Akhir. Saya ingin teman-teman pemula tidak takut lagi main basket, karena kalau dasarnya sudah kuat, mainnya pasti lebih percaya diri."</p>
 <a class="btn" href="#tentang">Kenalan Lebih Lanjut</a></div></div></section>
+
+<section id="galeri" hidden><div class="w"><h2>Galeri</h2><p id="media-status" role="status" hidden></p><div class="g" id="galeri-foto"></div></div></section>
 
 <section id="tentang"><div class="w"><h2>Kenapa Website Ini Dibuat</h2><p style="margin-bottom:24px">Banyak pemula bingung mulai dari mana, takut salah gerak, dan belum punya media yang menjelaskan langkah demi langkah dengan jelas. Website ini membantu belajar jadi lebih interaktif, fleksibel, dan mudah dipahami.</p><div class="g" id="unggul"></div></div></section>
 
@@ -90,8 +92,9 @@ canvas,.box svg{width:100%;height:auto;display:block;background:var(--c);border-
 <section id="sumber"><div class="w card"><h2>Sumber Rujukan &amp; Kredit</h2><ul><li>FIBA, <i>Official Basketball Rules</i> (peraturan permainan): <a href="https://www.fiba.basketball" target="_blank">fiba.basketball</a></li><li>PERBASI, induk organisasi bola basket Indonesia.</li><li>Sumber materi: [tulis buku/jurnal yang dipakai untuk memeriksa isi]</li><li>Gambar: ilustrasi bola, animasi stickman, dan diagram dibuat dengan kode; foto: [nama pemilik foto]</li><li>Video: [judul, nama kanal, dan tautan YouTube yang dipilih]</li></ul><p style="margin-top:14px">AI hanya digunakan sebagai alat bantu ide dan prototipe sesuai arahan dosen, isi sudah diperiksa kebenarannya. Produk dibuat secara individu.</p></div></section>
 
 <section class="cta"><h2>Siap Mulai Belajar Basket Dari Nol? Yuk Mulai Sekarang, BASIC FIRST, GAME NEXT!</h2><a class="btn alt" href="#materi">Mulai Belajar</a></section>
-<footer><p><b>Dibuat oleh: Salfa Radiyya Febriyanti - NPM 24521044 - Kelas 3D PJKR</b><br>Program Studi Pendidikan Jasmani, Kesehatan, dan Rekreasi (PJKR) - STKIP Pasundan Cimahi<br>Mata Kuliah Pembelajaran Bola Basket - Dosen Pengampu: DR. Yopi Meirijal, M.Pd - Tahun Akademik 2026-2027</p><p>"BASIC FIRST, GAME NEXT - Belajar Teknik Dasar Dulu, Baru Main Beneran."</p><p>Copyright: © 2026 Salfa Radiyya Febriyanti</p></footer>
+<footer><p><b>Dibuat oleh: Salfa Radiyya Febriyanti - NPM 24521044 - Kelas 3D PJKR</b><br>Program Studi Pendidikan Jasmani, Kesehatan, dan Rekreasi (PJKR) - STKIP Pasundan Cimahi<br>Mata Kuliah Pembelajaran Bola Basket - Dosen Pengampu: DR. Yopi Meirijal, M.Pd - Tahun Akademik 2026-2027</p><p>"BASIC FIRST, GAME NEXT - Belajar Teknik Dasar Dulu, Baru Main Beneran."</p><p>Copyright: © 2026 Salfa Radiyya Febriyanti</p><p><a href="admin.html">Admin</a></p></footer>
 
+<script src="supabase-config.js"></script>
 <script>
 const $=i=>document.getElementById(i),S=s=>s.split('|');
 const cards=(id,a)=>$(id).innerHTML=a.map(x=>`<div class="card r"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');
@@ -112,7 +115,7 @@ const M={
 'I. Keselamatan & Modifikasi':[['Keselamatan & Modifikasi untuk Pemula','Pemula','Cara bermain yang aman dan disesuaikan dengan kemampuan.','Semua orang bisa ikut belajar.','Bola ringan, botol sebagai penanda, target di tembok.','Periksa lantai dan singkirkan benda berbahaya|Lepas perhiasan dan potong kuku|Pakai bola lebih ringan atau ring lebih rendah|Main 3 lawan 3 atau setengah lapangan|Istirahat dan minum secukupnya','Memaksakan diri saat lelah atau sakit.','Tidak ada ring? Buat sasaran di tembok. Jika cedera, segera lapor guru atau pelatih.']]};
 const keys=Object.keys(M);
 // GANTI LINK YOUTUBE DI SINI: tempel link di antara tanda kutip, urut sesuai materi
-const YT=['', // Pemanasan
+let YT=['', // Pemanasan
 '', // Chest Pass
 '', // Bounce Pass
 '', // Overhead Pass
@@ -163,11 +166,12 @@ if(qx>0){g.fillStyle='#FF8FAB';g.beginPath();g.arc(qx,qy,12,0,7);g.fill();line([
 let last=0;function loop(now){const d=Math.min(now-last,60)/700;last=now;players.forEach(p=>{if(p.on){p.t+=d;draw(p.c,p.i,p.t)}});requestAnimationFrame(loop)}
 function diagram(i){const [a,b,h,x,y,u,w,k]=D[i],hand=(g,c,t)=>{const r=g*Math.PI/180,X=80+38*Math.cos(r),Y=72+38*Math.sin(r);return`<circle cx="${X}" cy="${Y}" r="12" fill="${c}"/><text x="${X}" y="${Y+4}" text-anchor="middle" fill="#fff" font-size="12">${t}</text>`},foot=(x,y,c,t)=>`<ellipse cx="${x+160}" cy="${y+15}" rx="12" ry="22" fill="${c}"/><text x="${x+160}" y="${y+19}" text-anchor="middle" fill="#fff" font-size="12">${t}</text>`;
 return`<svg viewBox="0 0 320 145" role="img" aria-label="Posisi tangan: ${h}. Posisi kaki: ${k}"><g fill="#4A2C22" font-size="12"><text x="10" y="18">Tangan</text><text x="175" y="18">Kaki (dari atas)</text></g><circle cx="80" cy="72" r="34" fill="#FFC0CB" stroke="#4A2C22"/>${hand(a,'#d9466f','Ki')}${hand(b,'#222','Ka')}${foot(x,y,'#d9466f','Ki')}${foot(u,w,'#222','Ka')}</svg><p><b>Tangan:</b> ${h}<br><b>Kaki:</b> ${k}</p>`}
-function video(i,n){const u=YT[i].trim(),id=(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1],link=u||'https://www.youtube.com/results?search_query='+encodeURIComponent('tutorial basket '+n);
+function video(i,n){const u=YT[i].trim(),id=(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1],watch=id?`https://www.youtube.com/watch?v=${id}`:'',link=watch||'https://www.youtube.com/results?search_query='+encodeURIComponent('tutorial basket '+n);
 let isi='<div class="slot">[TEMPAT VIDEO DISINI]</div>';
-if(id)isi=location.protocol.startsWith('http')?`<iframe class="slot" src="https://www.youtube.com/embed/${id}" title="Video ${n}" allow="fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<a class="slot" href="${u}" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/${id}/hqdefault.jpg)"><span class="btn">▶ Putar Video</span></a>`;
-return`<div class="box"><h4>Video Demonstrasi Asli</h4>${isi}<p><b>[TEMPAT LINK YOUTUBE DISINI - VIDEO DEMONSTRASI ASLI]</b></p><p style="word-break:break-all">Link: ${u?`<a href="${u}" target="_blank" rel="noopener">${u}</a>`:'(belum diisi)'}</p><p>Video demonstrasi asli bisa ditonton semua orang di YouTube.</p><a class="btn" target="_blank" rel="noopener" href="${link}">Tonton di YouTube</a></div>`}
-function show(k){[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.textContent==k));
+if(id)isi=location.protocol.startsWith('http')?`<iframe class="slot" src="https://www.youtube.com/embed/${id}" title="Video ${n}" allow="fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<a class="slot" href="${watch}" target="_blank" rel="noopener" style="background-image:url(https://img.youtube.com/vi/${id}/hqdefault.jpg)"><span class="btn">▶ Putar Video</span></a>`;
+return`<div class="box"><h4>Video Demonstrasi Asli</h4>${isi}<p><b>${id?'Video YouTube yang dipilih':'[LINK VIDEO BELUM DIISI]'}</b></p><p style="word-break:break-all">Link: ${id?`<a href="${watch}" target="_blank" rel="noopener">${watch}</a>`:'(belum diisi)'}</p><p>Video demonstrasi asli bisa ditonton semua orang di YouTube.</p><a class="btn" target="_blank" rel="noopener" href="${link}">Tonton di YouTube</a></div>`}
+let currentTab=keys[0];
+function show(k){currentTab=k;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.textContent==k));
 const all=keys.flatMap(z=>M[z]);players=[];
 $('isi').innerHTML=M[k].map(r=>{const[n,l,p,u,a,st,x,t]=r,i=all.indexOf(r);return`<article class="card" style="margin-bottom:20px" data-i="${i}"><h3>${n}</h3><span class="tag">Level: ${l}</span><h4>Pengertian</h4><p>${p} <br><b>Kegunaan:</b> ${u}</p><h4>Alat yang Dibutuhkan</h4><p>${a}</p><h4>Cara Melakukan</h4><ol>${S(st).map(q=>`<li>${q}</li>`).join('')}</ol>
 <div class="media"><div class="box"><h4>Video Stickman</h4><canvas width="320" height="220" aria-label="Animasi ${n}"></canvas><button class="btn pp">⏸ Jeda</button><button class="btn alt re">↻ Ulangi</button></div>${video(i,n)}<div class="box"><h4>Posisi Tangan &amp; Kaki</h4>${diagram(i)}</div></div>
@@ -194,4 +198,24 @@ $('simpan').onclick=()=>$('ok').textContent=store.set('ref',ta.map(t=>t.value))?
 $('faq').innerHTML=[['Apakah website ini untuk yang belum pernah main basket?','Ya, materi dimulai dari nol.'],['Berapa lama belajarnya?','Jadwal dasarnya 5 hari; ulangi sesuai kemampuan.'],['Apakah butuh alat khusus?','Cukup bola dan sepatu olahraga. Ring membantu untuk shooting.'],['Apakah aman untuk pemula?','Aman jika pemanasan, area tidak licin, dan berhenti saat nyeri.'],['Apakah bisa belajar di rumah?','Bisa untuk dribbling, passing ke tembok, pivot, dan gerak BEEF.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')));document.querySelectorAll('.r').forEach(e=>io.observe(e));
 const nv=document.querySelector('nav');$('mb').onclick=()=>nv.classList.toggle('open');document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>nv.classList.remove('open'));
+async function loadRemoteMedia(){
+const config=window.SUPABASE_CONFIG||{};
+if(!config.url||!config.anonKey||config.url.includes('YOUR_PROJECT')||config.anonKey.includes('YOUR_'))return;
+const status=$('media-status');
+try{
+const response=await fetch(`${config.url.replace(/\/$/,'')}/rest/v1/site_media?select=kind,target,title,url&order=created_at`,{headers:{apikey:config.anonKey,Authorization:`Bearer ${config.anonKey}`}});
+if(!response.ok)throw new Error(`Supabase returned ${response.status}`);
+const rows=await response.json(),photos=rows.filter(x=>x.kind==='photo'),videos=rows.filter(x=>x.kind==='youtube');
+const profile=photos.find(x=>x.target==='profile'),img=$('foto-profile');
+if(profile){img.src=profile.url;img.hidden=false;$('foto-placeholder').hidden=true;img.onerror=()=>{img.hidden=true;$('foto-placeholder').hidden=false}}
+const gallery=photos.filter(x=>x.target!=='profile'),section=$('galeri'),container=$('galeri-foto'),galleryLink=document.querySelector('a[href="#galeri"]');
+container.replaceChildren();
+gallery.forEach(photo=>{const card=document.createElement('article'),image=document.createElement('img'),caption=document.createElement('p');card.className='card';image.src=photo.url;image.alt=photo.title||'Foto basket';image.loading='lazy';image.style.cssText='width:100%;height:220px;object-fit:cover;border-radius:14px';caption.textContent=photo.title||'';card.append(image,caption);container.append(card)});
+section.hidden=gallery.length===0;
+galleryLink.hidden=gallery.length===0;
+videos.forEach(item=>{const i=Number(item.target);if(Number.isInteger(i)&&i>=0&&i<YT.length)YT[i]=item.url});
+show(currentTab);
+}catch(error){console.error('Gagal memuat foto atau video dari penyimpanan online:',error);status.textContent='Foto/video belum dapat dimuat. Coba muat ulang halaman.';status.hidden=false;$('galeri').hidden=false;document.querySelector('a[href="#galeri"]').hidden=false}
+}
+loadRemoteMedia();
 </script></body></html>

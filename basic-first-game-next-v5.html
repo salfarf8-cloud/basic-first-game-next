@@ -75,21 +75,21 @@ canvas,.box svg{width:100%;height:auto;display:block;background:var(--c);border-
 
 <section id="refleksi"><div class="w card" style="max-width:700px"><h2>Refleksi Diri</h2><label>Apa yang sudah saya kuasai?<textarea rows="3"></textarea></label><label>Apa yang masih sulit?<textarea rows="3"></textarea></label><label>Apa target saya selanjutnya?<textarea rows="3"></textarea></label><button class="btn" id="simpan">Simpan</button> <b id="ok" role="status"></b></div></section>
 
-<!-- ===== ISI HASIL UJI COBA DI SINI: ganti tulisan dalam kurung siku ===== -->
-<section id="ujicoba"><div class="w"><h2>Hasil Uji Coba Singkat</h2><div class="tbl"><table>
-<tr><th>Penguji</th><th>Masukan</th><th>Perbaikan yang Dilakukan</th></tr>
-<tr><td>Penguji 1</td>
-    <td>[TULIS MASUKAN DISINI]</td>
-    <td>[TULIS PERBAIKAN DISINI]</td></tr>
-<tr><td>Penguji 2</td>
-    <td>[TULIS MASUKAN DISINI]</td>
-    <td>[TULIS PERBAIKAN DISINI]</td></tr>
-</table></div><p style="margin-top:12px"><small>Uji coba dilakukan ke 2 orang pengguna untuk melihat kemudahan penggunaan. Identitas penguji disamarkan untuk menjaga privasi.</small></p></div></section>
-<!-- ===== AKHIR HASIL UJI COBA ===== -->
+<section id="ujicoba"><div class="w"><h2>Hasil Uji Coba Singkat</h2><p id="feedback-empty">Hasil uji coba akan ditampilkan setelah diisi oleh admin.</p><div class="tbl" id="feedback-table" hidden><table>
+<thead><tr><th>Penguji</th><th>Masukan</th><th>Perbaikan yang Dilakukan</th></tr></thead>
+<tbody id="feedback-rows"></tbody>
+</table></div><p style="margin-top:12px"><small>Nama penguji disamarkan. Hanya masukkan masukan dan perbaikan yang benar-benar diperoleh dari uji coba; jangan cantumkan data pribadi.</small></p></div></section>
 
 <section><div class="w"><h2>Pertanyaan yang Sering Ditanyakan</h2><div id="faq"></div></div></section>
 
-<section id="sumber"><div class="w card"><h2>Sumber Rujukan &amp; Kredit</h2><ul><li>FIBA, <i>Official Basketball Rules</i> (peraturan permainan): <a href="https://www.fiba.basketball" target="_blank">fiba.basketball</a></li><li>PERBASI, induk organisasi bola basket Indonesia.</li><li>Sumber materi: [tulis buku/jurnal yang dipakai untuk memeriksa isi]</li><li>Gambar: ilustrasi bola, animasi stickman, dan diagram dibuat dengan kode; foto: [nama pemilik foto]</li><li>Video: [judul, nama kanal, dan tautan YouTube yang dipilih]</li></ul><p style="margin-top:14px">AI hanya digunakan sebagai alat bantu ide dan prototipe sesuai arahan dosen, isi sudah diperiksa kebenarannya. Produk dibuat secara individu.</p></div></section>
+<section id="sumber"><div class="w card"><h2>Sumber Rujukan &amp; Kredit</h2><ul>
+<li>Fédération Internationale de Basketball (FIBA). (2024). <i>Official Basketball Rules 2024</i>. Berlaku mulai 1 Oktober 2024. <a href="https://www.fiba.basketball/documents/official-basketball-rules" target="_blank" rel="noopener">Dokumen resmi FIBA</a>. Rujukan untuk peraturan permainan, violation, foul, dan waktu bermain.</li>
+<li>Wissel, H. (2012). <i>Basketball: Steps to Success</i> (edisi ke-3). Human Kinetics. <a href="https://us.humankinetics.com/products/basketball-steps-to-success-3rd-edition" target="_blank" rel="noopener">Informasi buku dari penerbit</a>. Rujukan teknik dasar dan latihan bola basket.</li>
+<li>World Health Organization. (2020). <i>WHO Guidelines on Physical Activity and Sedentary Behaviour</i>. <a href="https://www.who.int/publications/i/item/9789240015128" target="_blank" rel="noopener">Publikasi WHO</a>. Rujukan umum aktivitas fisik yang aman dan sesuai kemampuan.</li>
+<li>Persatuan Bola Basket Seluruh Indonesia (PERBASI). Informasi organisasi dan bola basket Indonesia: <a href="https://perbasi.or.id/" target="_blank" rel="noopener">situs resmi PERBASI</a>.</li>
+<li>Ilustrasi bola, diagram posisi, dan animasi stickman dibuat dengan SVG, HTML, dan Canvas untuk proyek ini. Foto profil/galeri ditambahkan oleh pemilik situs melalui halaman admin.</li>
+<li>Video demonstrasi: tautan YouTube dipilih dan dimasukkan oleh admin. Kredit judul dan kanal mengikuti informasi pada video YouTube yang ditautkan.</li>
+</ul><p style="margin-top:14px">Materi dirangkum untuk pembelajaran pemula. Hasil uji coba hanya ditampilkan setelah data nyata dimasukkan oleh admin. Penggunaan alat bantu digital/AI, bila ada, perlu dinyatakan sesuai proses pengerjaan dan ketentuan dosen.</p></div></section>
 
 <section class="cta"><h2>Siap Mulai Belajar Basket Dari Nol? Yuk Mulai Sekarang, BASIC FIRST, GAME NEXT!</h2><a class="btn alt" href="#materi">Mulai Belajar</a></section>
 <footer><p><b>Dibuat oleh: Salfa Radiyya Febriyanti - NPM 24521044 - Kelas 3D PJKR</b><br>Program Studi Pendidikan Jasmani, Kesehatan, dan Rekreasi (PJKR) - STKIP Pasundan Cimahi<br>Mata Kuliah Pembelajaran Bola Basket - Dosen Pengampu: DR. Yopi Meirijal, M.Pd - Tahun Akademik 2026-2027</p><p>"BASIC FIRST, GAME NEXT - Belajar Teknik Dasar Dulu, Baru Main Beneran."</p><p>Copyright: © 2026 Salfa Radiyya Febriyanti</p><p><a href="admin.html">Admin</a></p></footer>
@@ -218,4 +218,18 @@ show(currentTab);
 }catch(error){console.error('Gagal memuat foto atau video dari penyimpanan online:',error);status.textContent='Foto/video belum dapat dimuat. Coba muat ulang halaman.';status.hidden=false;$('galeri').hidden=false;document.querySelector('a[href="#galeri"]').hidden=false}
 }
 loadRemoteMedia();
+async function loadTrialFeedback(){
+const config=window.SUPABASE_CONFIG||{};
+if(!config.url||!config.anonKey||config.url.includes('YOUR_PROJECT')||config.anonKey.includes('YOUR_'))return;
+try{
+const response=await fetch(`${config.url.replace(/\/$/,'')}/rest/v1/site_feedback?select=slot,reviewer,feedback,changes&order=slot`,{headers:{apikey:config.anonKey,Authorization:`Bearer ${config.anonKey}`}});
+if(!response.ok)throw new Error(`Supabase returned ${response.status}`);
+const rows=(await response.json()).filter(row=>row.feedback?.trim()||row.changes?.trim());
+const body=$('feedback-rows');body.replaceChildren();
+rows.forEach(row=>{const tr=document.createElement('tr');[row.reviewer||`Penguji ${row.slot}`,row.feedback||'—',row.changes||'—'].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td)});body.append(tr)});
+$('feedback-empty').hidden=rows.length>0;
+$('feedback-table').hidden=rows.length===0;
+}catch(error){console.error('Gagal memuat hasil uji coba:',error);$('feedback-empty').textContent='Hasil uji coba belum tersedia. Admin perlu menjalankan SQL aktivasi hasil uji coba di Supabase.'}
+}
+loadTrialFeedback();
 </script></body></html>

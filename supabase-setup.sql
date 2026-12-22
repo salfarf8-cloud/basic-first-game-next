@@ -37,6 +37,31 @@ create policy "Site admin can manage media"
 grant select on public.site_media to anon;
 grant select, insert, update, delete on public.site_media to authenticated;
 
+create table if not exists public.site_feedback (
+  slot smallint primary key check (slot between 1 and 2),
+  reviewer text not null default '',
+  feedback text not null default '',
+  changes text not null default '',
+  updated_at timestamptz not null default now()
+);
+
+alter table public.site_feedback enable row level security;
+
+drop policy if exists "Anyone can view trial feedback" on public.site_feedback;
+create policy "Anyone can view trial feedback"
+  on public.site_feedback for select
+  using (true);
+
+drop policy if exists "Site admin can manage trial feedback" on public.site_feedback;
+create policy "Site admin can manage trial feedback"
+  on public.site_feedback for all
+  to authenticated
+  using (public.is_site_admin())
+  with check (public.is_site_admin());
+
+grant select on public.site_feedback to anon;
+grant select, insert, update, delete on public.site_feedback to authenticated;
+
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('site-photos', 'site-photos', true, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
 on conflict (id) do update
